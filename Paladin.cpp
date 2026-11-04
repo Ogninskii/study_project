@@ -17,7 +17,6 @@ void Paladin::Create()
     cout << "Вы создали Паладина\nЗадайте имя игрока\n";
     cin >> name;
 
-    GetInfo();
     LearnSpell();
     GetWeapon();
 }
@@ -31,5 +30,5 @@ void Paladin::GetInfo()
 
 Paladin::~Paladin()
 {
-    cout << "Паладин отправляется к праотцам" << endl;
+    cout << name << " отправляется к праотцам" << endl;
 }

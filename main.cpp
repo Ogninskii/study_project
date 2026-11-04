@@ -27,6 +27,10 @@ int main()
     // wizard.GetInfo();
 
     Player player;
+
+    player.SelectCharacter();
+    player.SelectWeaponQuality();
+
     player.CreateCharacter();
 
     return 0;

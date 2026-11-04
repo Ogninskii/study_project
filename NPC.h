@@ -17,6 +17,7 @@ public:
     virtual ~NPC() = default;
 
     unsigned int GetDamage();
+    void SetDamage(unsigned int damage);
     unsigned int GetHealth();
     void SetHealth(unsigned int health);
 

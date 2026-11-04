@@ -28,7 +28,6 @@ void Warrior::Create()
     cout << "Вы создали воина\nЗадайте имя игрока\n";
     cin >> name;
 
-    GetInfo();
     GetWeapon();
 }
 

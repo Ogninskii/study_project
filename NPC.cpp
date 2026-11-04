@@ -8,6 +8,11 @@ unsigned int NPC::GetDamage()
     return damage;
 }
 
+void NPC::SetDamage(unsigned int damage)
+{
+    this->damage = damage;
+}
+
 unsigned int NPC::GetHealth()
 {
     return health;

@@ -9,7 +9,6 @@ using namespace std;
 
 Wizard::Wizard()
 {
-    cout << "конструктор волшебника\n";
     damage = 27;
     health = 21;
     armor = 10;
@@ -20,7 +19,6 @@ void Wizard::Create()
     cout << "Вы создали волшебника\nЗадайте имя игрока\n";
     cin >> name;
 
-    GetInfo();
     LearnSpell();
 }
 
