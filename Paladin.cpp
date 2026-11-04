@@ -10,10 +10,6 @@ Paladin::Paladin()
     strength = 19;
     health = 25;
     damage = 25;
-
-    // В исходном коде создание персонажа и запрос имени
-    // выполняются прямо из конструктора.
-    Create();
 }
 
 void Paladin::Create()
@@ -22,21 +18,18 @@ void Paladin::Create()
     cin >> name;
 
     GetInfo();
+    LearnSpell();
     GetWeapon();
-
-    if (!spells.empty())
-    {
-        cout << "Заклинание: " << spells[0].name << '\n';
-    }
 }
 
 void Paladin::GetInfo()
 {
     NPC::GetInfo();
-    cout << "интеллект: " << intellect << '\n';
+    cout << "Интеллект: " << intellect << endl;
+    cout << "Сила: " << strength << endl;
 }
 
 Paladin::~Paladin()
 {
-    cout << "Паладин отправляется к праотцам\n";
+    cout << "Паладин отправляется к праотцам" << endl;
 }

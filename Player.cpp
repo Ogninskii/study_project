@@ -8,9 +8,11 @@
 #include <memory>
 #include <utility>
 
-void Player::Create(std::unique_ptr<NPC> character)
+using namespace std;
+
+void Player::Create(unique_ptr<NPC> character)
 {
-    currentCharacter = std::move(character);
+    currentCharacter = move(character);
     currentCharacter->Create();
 }
 

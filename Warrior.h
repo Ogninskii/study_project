@@ -6,10 +6,11 @@
 #include <string>
 #include <vector>
 
+
 class Warrior : virtual public NPC
 {
 protected:
-    short strength = 21;
+    short strength { 21 };
     std::vector<Weapon> weapons;
 
 public:
@@ -18,6 +19,7 @@ public:
     ~Warrior() override;
 
     void Create() override;
-    void GetInfo();
+    void GetInfo() override;
     void GetWeapon();
+    void Recalculate();
 };

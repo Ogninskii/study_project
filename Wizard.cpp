@@ -5,23 +5,20 @@
 
 #include <iostream>
 
+using namespace std;
+
 Wizard::Wizard()
 {
-    std::cout << "конструктор волшебника\n";
-
+    cout << "конструктор волшебника\n";
     damage = 27;
     health = 21;
     armor = 10;
-
-    Spell spell;
-    spell.name = "Вспышка";
-    spells.push_back(spell);
 }
 
 void Wizard::Create()
 {
-    std::cout << "Вы создали волшебника\nЗадайте имя игрока\n";
-    std::cin >> name;
+    cout << "Вы создали волшебника\nЗадайте имя игрока\n";
+    cin >> name;
 
     GetInfo();
     LearnSpell();
@@ -30,23 +27,28 @@ void Wizard::Create()
 void Wizard::GetInfo()
 {
     NPC::GetInfo();
-    std::cout << "Интеллект: " << intellect << '\n';
+    cout << "Интеллект: " << intellect << '\n';
 }
 
 void Wizard::LearnSpell()
-{
+{  
     Spell spell;
     spell.damage = 2;
-    spell.name = "Новое заклинание";
+    spell.name = "Вспышка";
     spells.push_back(spell);
 
-    std::cout << name << " изучил заклинание "
-              << spells[0].name << '\n';
-    std::cout << "добавка к урону = "
-              << spells[0].damage << '\n';
+    cout << name << " изучил заклинание " << spells[0].name << endl;
+    cout << "добавка к урону = " << spells[0].damage << endl; 
+}
+
+void Wizard::Recalculate()
+{
+    damage += (1 + lvl * intellect * 0.1);
+    health += (1 + lvl * intellect * 0.1);
+    armor += (1 + lvl * intellect * 0.1);
 }
 
 Wizard::~Wizard()
 {
-    std::cout << name << " испускает дух\n";
+    cout << name << " испускает дух\n";
 }

@@ -1,42 +1,32 @@
 #include "Warrior.h"
 
 #include <iostream>
-#include <utility>
+// #include <utility>
+
+using namespace std;
 
 Warrior::Warrior()
-    : Warrior("Воин", 1)
 {
-}
-
-Warrior::Warrior(std::string name, unsigned int lvl)
-{
-    std::cout << "Создан воин\n";
-
-    this->name = std::move(name);
     damage = 20;
     health = 30;
     armor = 15;
-    this->lvl = 1;
+}
 
-    Weapon weapon;
-    weapon.name = "кулаки";
-    weapons.push_back(weapon);
+Warrior::Warrior(string name, unsigned int lvl)
+{
+    this->name = name;
 
-    for (unsigned int i = 1; i < lvl; ++i)
+    for (unsigned int i = 1; i < lvl; i++)
     {
         LvlUp();
     }
-}
-
-Warrior::~Warrior()
-{
-    std::cout << name << " Пал смертью храбрых\n";
+    this->lvl = lvl;
 }
 
 void Warrior::Create()
 {
-    std::cout << "Вы создали воина\nЗадайте имя игрока\n";
-    std::cin >> name;
+    cout << "Вы создали воина\nЗадайте имя игрока\n";
+    cin >> name;
 
     GetInfo();
     GetWeapon();
@@ -45,13 +35,28 @@ void Warrior::Create()
 void Warrior::GetInfo()
 {
     NPC::GetInfo();
-    std::cout << "сила: " << strength << '\n';
+    cout << "сила: " << strength << '\n';
 }
 
 void Warrior::GetWeapon()
 {
-    std::cout << name << " взял в руки оружие: "
-              << weapons[0].name << '\n';
-    std::cout << "добавка к урону = "
-              << weapons[0].damage << '\n';
+    Weapon weapon;
+    weapon.name = "кулаки";
+    weapon.damage = 1;
+    weapons.push_back(weapon);
+
+    cout << name << " взял в руки оружие: " << weapons[0].name << '\n';
+    cout << "добавка к урону = " << weapons[0].damage << '\n';
+};
+
+void Warrior::Recalculate()
+{
+    damage += (1 + lvl * strength * 0.1);
+    health += (1 + lvl * strength * 0.1);
+    armor += (1 + lvl * strength * 0.1);
+}
+
+Warrior::~Warrior()
+{
+    cout << name << " Пал смертью храбрых\n";
 }

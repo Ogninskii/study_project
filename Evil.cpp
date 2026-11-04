@@ -1,7 +1,6 @@
 #include "Evil.h"
 
 #include <iostream>
-#include <utility>
 
 using namespace std;
 
@@ -13,36 +12,27 @@ Evil::Evil()
     armor = 3;
 }
 
-Evil::Evil(std::string name)
-    : Evil()
+Evil::Evil(std::string name) : Evil()
 {
-    this->name = move(name);
+    this->name = name;
 }
 
-Evil::Evil(std::string name, unsigned int damage)
-    : Evil(move(name))
+Evil::Evil(string name, unsigned int damage) : Evil(name)
 {
     this->damage = damage;
 }
 
-Evil::Evil(string name, unsigned int damage, unsigned int health)
-    : Evil(move(name), damage)
+Evil::Evil(string name, unsigned int damage, unsigned int health) : Evil(name, damage)
 {
     this->health = health;
 }
 
-Evil::Evil(
-    string name,
-    unsigned int damage,
-    unsigned int health,
-    unsigned int armor
-)
-    : Evil(std::move(name), damage, health)
+Evil::Evil(string name, unsigned int damage, unsigned int health, unsigned int armor) : Evil(name, damage, health)
 {
     this->armor = armor;
 }
 
-void Evil::Create()
+Evil::~Evil()
 {
-    std::cout << "Злодей: " << name << '\n';
+    cout << name << " сгинул в пучине адского пламени" << endl;
 }

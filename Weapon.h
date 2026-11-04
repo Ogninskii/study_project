@@ -5,5 +5,5 @@
 struct Weapon
 {
     std::string name{"Оружие"};
-    unsigned int damage = 1;
+    unsigned int damage{ 1 };
 };

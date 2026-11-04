@@ -17,6 +17,7 @@ public:
     void Create() override;
     void GetInfo();
     void LearnSpell();
+    void Recalculate();
 
     ~Wizard() override;
 };

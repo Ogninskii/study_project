@@ -1,27 +1,14 @@
 #include "NPC.h"
-
 #include <iostream>
 
-NPC::NPC()
-{
-    name = "npc";
-    damage = 2;
-    health = 10;
-    lvl = 1;
-    armor = 2;
-}
+using namespace std;
 
-NPC::~NPC()
-{
-    std::cout << "NPC уничтожен";
-}
-
-unsigned int NPC::GetDamage() const
+unsigned int NPC::GetDamage()
 {
     return damage;
 }
 
-unsigned int NPC::GetHealth() const
+unsigned int NPC::GetHealth()
 {
     return health;
 }
@@ -31,13 +18,13 @@ void NPC::SetHealth(unsigned int health)
     this->health = health;
 }
 
-void NPC::GetInfo() const
+void NPC::GetInfo()
 {
-    std::cout << "имя: " << name << '\n';
-    std::cout << "здоровье: " << health << '\n';
-    std::cout << "урон: " << damage << '\n';
-    std::cout << "уровень: " << lvl << '\n';
-    std::cout << "броня: " << armor << '\n';
+    cout << "имя: " << name << '\n';
+    cout << "здоровье: " << health << '\n';
+    cout << "урон: " << damage << '\n';
+    cout << "уровень: " << lvl << '\n';
+    cout << "броня: " << armor << '\n';
 }
 
 void NPC::Create()
@@ -46,14 +33,21 @@ void NPC::Create()
 
 void NPC::LvlUp()
 {
-    std::cout << name << " получил новый уровень\n";
-    ++lvl;
+    cout << name << " получил новый уровень\n";
+    lvl++;
     Recalculate();
 }
 
 void NPC::Recalculate()
 {
-    damage += static_cast<unsigned int>(1 + lvl * 0.1);
-    health += static_cast<unsigned int>(1 + lvl * 0.1);
-    armor += static_cast<unsigned int>(1 + lvl * 0.1);
+    damage += (1 + lvl * 0.1);
+    health += (1 + lvl * 0.1);
+    armor += (1 + lvl * 0.1);
 }
+
+// void TakeDamage(NPC* npc, unsigned int damage)
+// {
+//     npc->SetHealth(npc->GetHealth() - damage);
+//     cout << npc->name << " получил урон " << damage << endl;
+//     cout << "Оставшееся здоровье =" << npc->GetHealth() << endl;
+// }
