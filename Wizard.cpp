@@ -1,5 +1,8 @@
 #include "Wizard.h"
 
+#include "NPC.h"
+#include "Spell.h"
+
 #include <iostream>
 
 Wizard::Wizard()

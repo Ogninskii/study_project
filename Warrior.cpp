@@ -1,7 +1,5 @@
 #include "Warrior.h"
 
-#include "Spell.h"
-#include "Weapon.h"
 #include <iostream>
 #include <utility>
 
