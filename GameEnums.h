@@ -1,6 +1,6 @@
 #pragma once
 
-enum class CharacterType
+enum class PlayerClass
 {
     Warrior = 1,
     Wizard,

@@ -1,8 +1,10 @@
+#include "CharacterFactory.h"
 #include "Player.h"
 
 #include "Paladin.h"
 #include "Warrior.h"
 #include "Wizard.h"
+
 
 #include <iostream>
 #include <limits>
@@ -61,20 +63,15 @@ void Player::CreateCharacter()
         SelectWeaponQuality();
     }
 
-    switch (selectedCharacter)
+    // Создаём персонажа через фабрику
+    auto character = CreateCharacter(selectedCharacter);
+    if (!character)
     {
-    case CharacterType::Warrior:
-        Create(make_unique<Warrior>());
-        break;
-
-    case CharacterType::Wizard:
-        Create(make_unique<Wizard>());
-        break;
-
-    case CharacterType::Paladin:
-        Create(make_unique<Paladin>());
-        break;
+        cout << "Не удалось создать персонажа.\n";
+        return;
     }
+
+    Create(std::move(character));
 
     if (currentCharacter)
     {
@@ -101,27 +98,30 @@ void Player::SelectCharacter()
     switch (choice)
     {
     case 1:
-        selectedCharacter = CharacterType::Warrior;
+        selectedCharacter = PlayerClass::Warrior;
         cout << "Выбран воин.\n";
-       // std::cout << "Воин: сражается в ближнем бою и хорошо защищён.\n";
+        std::cout << "Воин: сражается в ближнем бою и хорошо защищён.\n";
         break;
 
     case 2:
-        selectedCharacter = CharacterType::Wizard;
+        selectedCharacter = PlayerClass::Wizard;
         cout << "Выбран маг.\n";
-        //std::cout << "Маг: использует заклинания и наносит магический урон.\n";
+        std::cout << "Маг: использует заклинания и наносит магический урон.\n";
         break;
 
     case 3:
-        selectedCharacter = CharacterType::Paladin;
+        selectedCharacter = PlayerClass::Paladin;
         cout << "Выбран паладин.\n";
-       // std::cout << "Паладин: сочетает силу воина и магические способности.\n";
+        std::cout << "Паладин: сочетает силу воина и магические способности.\n";
         break;
 
     default:
         cout << "Такого персонажа нет.\n";
         return;
     }
+
+    std::cout << "Числовой индекс выбранного персонажа: "
+              << static_cast<int>(selectedCharacter) << '\n';
 
     characterSelected = true;
 }
@@ -163,25 +163,27 @@ void Player::SelectWeaponQuality()
         return;
     }
 
-    // switch (selectedQuality)
-    // {
-    // case WeaponQuality::Common:
-    //     std::cout << "Обычное оружие: без дополнительных бонусов.\n";
-    //     break;
-    // case WeaponQuality::Uncommon:
-    //     std::cout << "Необычное оружие: небольшой бонус к урону.\n";
-    //     break;
-    // case WeaponQuality::Rare:
-    //     std::cout << "Редкое оружие: заметный бонус к урону.\n";
-    //     break;
-    // case WeaponQuality::Epic:
-    //     std::cout << "Эпическое оружие: большой бонус к урону.\n";
-    //     break;
-    // case WeaponQuality::Legendary:
-    //     std::cout << "Легендарное оружие: мощный бонус и высокая ценность.\n";
-    //     break;
-    // }
+    switch (selectedQuality)
+    {
+    case WeaponQuality::Common:
+        std::cout << "Обычное оружие: без дополнительных бонусов.\n";
+        break;
+    case WeaponQuality::Uncommon:
+        std::cout << "Необычное оружие: небольшой бонус к урону.\n";
+        break;
+    case WeaponQuality::Rare:
+        std::cout << "Редкое оружие: заметный бонус к урону.\n";
+        break;
+    case WeaponQuality::Epic:
+        std::cout << "Эпическое оружие: большой бонус к урону.\n";
+        break;
+    case WeaponQuality::Legendary:
+        std::cout << "Легендарное оружие: мощный бонус и высокая ценность.\n";
+        break;
+    }
 
     qualitySelected = true;
+    std::cout << "Числовой индекс качества оружия: "
+              << static_cast<int>(selectedQuality) << '\n';
     cout << "Качество оружия сохранено.\n";
 }

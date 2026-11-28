@@ -10,13 +10,16 @@ class Player
 private:
     std::unique_ptr<NPC> currentCharacter{nullptr};
 
-    CharacterType selectedCharacter{CharacterType::Warrior};
+    PlayerClass selectedCharacter{PlayerClass::Warrior};
     WeaponQuality selectedQuality{WeaponQuality::Common};
 
     bool characterSelected{false};
     bool qualitySelected{false};
 
 public:
+    NPC* GetCurrentCharacter() const { return currentCharacter.get(); }
+    bool HasCharacter() const { return currentCharacter != nullptr; }
+    
     void Create(std::unique_ptr<NPC> character);
     void CreateCharacter();
 
