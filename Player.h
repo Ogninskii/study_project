@@ -21,7 +21,7 @@ public:
     bool HasCharacter() const { return currentCharacter != nullptr; }
     
     void Create(std::unique_ptr<NPC> character);
-    void CreateCharacter();
+    void CreatePlayerCharacter();
 
     void SelectCharacter();
     void SelectWeaponQuality();

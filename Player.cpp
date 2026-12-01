@@ -47,7 +47,7 @@ void Player::Create(unique_ptr<NPC> character)
     currentCharacter->Create();
 }
 
-void Player::CreateCharacter()
+void Player::CreatePlayerCharacter()
 {
     // Если выборы не были сделаны или пользователь ввёл некорректный номер,
     // программа попросит выбрать ещё раз.

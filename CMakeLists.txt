@@ -42,6 +42,7 @@ add_executable(study
     Player.cpp
     Warrior.cpp
     Wizard.cpp
+    CharacterFactory.cpp 
 )
 
 target_compile_features(study PRIVATE cxx_std_17)
