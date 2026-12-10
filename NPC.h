@@ -26,7 +26,17 @@ public:
     void LvlUp();
     void Recalculate();
 
-    //friend void TakeDamage(NPC* npc, unsigned int damage);
+    //Сравнение персонажей (по образцу Weapon) 
+    bool isEqual(const NPC& other) const;
+
+    bool operator==(const NPC& other) const;
+    bool operator!=(const NPC& other) const;
+    bool operator<(const NPC& other) const;
+    bool operator>(const NPC& other) const;
+    bool operator<=(const NPC& other) const;
+    bool operator>=(const NPC& other) const;
+
+    friend void TakeDamage(NPC* npc, unsigned int damage);
 };
 
-//void TakeDamage(NPC* npc, unsigned int damage);
+void TakeDamage(NPC* npc, unsigned int damage);

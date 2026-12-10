@@ -1,4 +1,5 @@
 #include "Warrior.h"
+#include <algorithm>
 
 #include <iostream>
 // #include <utility>
@@ -59,3 +60,17 @@ Warrior::~Warrior()
 {
     cout << name << " Пал смертью храбрых\n";
 }
+
+void Warrior::SortWeapons()
+{
+    //1.сортировка по возрастанию урона/качества
+    std::sort(weapons.begin(), weapons.end());
+    //ДЗ - сделать свои методы для сравнения персонажей(делается внутри нпс, реализовать как мы сделали в Weapon)
+    //2. наиболее лучшее оружие
+    //auto best = std::max_element(weapions.begin(), weapons.end());
+    //3.одинаковое оружие
+    //auto result = std::find(weapions.begin(), weapons.end(), newWeapon);
+    
+}
+
+//ДЗ - добавить хаотично 5 разных видов оружия, потом отсортировать

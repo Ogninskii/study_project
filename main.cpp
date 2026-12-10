@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "Warrior.h"
 #include "Wizard.h"
+#include "Weapon.h"
 #include "GameState.h"
 #include "CharacterFactory.h"
 
@@ -15,27 +16,33 @@
 
 using namespace std;
 
+//реализуем сравнение обычным методом
+//bool isEqual(const Weapon& other) const;
+
 int main()
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    // Warrior warrior("друг воина", 5);
-    // warrior.GetInfo();
+    Weapon axe, sword;
+    axe.damage = 25;
+    sword.damage = 25;
+    axe.quality = WeaponQuality::Common; sword.quality = WeaponQuality::Common;
+    axe.name = "Топор"; sword.name = "Меч";
+    if (axe != sword)
+        cout << "Разное оружие" << endl;
+    else 
+        cout << "Оружие одинаковое" << endl;
 
-    // cout << "\nЗдоровье воина: "
-    //           << warrior.GetHealth() << '\n';
+    if(axe <= sword)
+        cout << "меч лучше топора" << endl;
+    else
+        cout << "топор лучше меча" << endl;
 
-    // Paladin paladin;
-    // paladin.GetInfo();
-
-    // Wizard wizard;
-    // wizard.GetInfo();
 
     Player player;
     GameState currentState = GameState::MainMenu;
    
-
     int selectedClass = 0;
     const char* classes[] = { "Warrior","Wizard", "Paladin" };
 
