@@ -10,7 +10,7 @@ struct Weapon
     unsigned int damage{ 1 };
     WeaponQuality  quality{ WeaponQuality::Common };
     //реализуем сравнение обычным методом
-    bool isEqual(const Weapon& other) const;
+    //bool isEqual(const Weapon& other) const;
     //cout << axe.isEqual(sword) << endl;
 
     //реализация через классический оператор сравнения

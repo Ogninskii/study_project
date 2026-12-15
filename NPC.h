@@ -27,14 +27,13 @@ public:
     void Recalculate();
 
     //Сравнение персонажей (по образцу Weapon) 
-    bool isEqual(const NPC& other) const;
 
-    bool operator==(const NPC& other) const;
-    bool operator!=(const NPC& other) const;
-    bool operator<(const NPC& other) const;
-    bool operator>(const NPC& other) const;
-    bool operator<=(const NPC& other) const;
-    bool operator>=(const NPC& other) const;
+    bool operator==(const NPC &other) const;
+    bool operator!=(const NPC &other) const;
+    bool operator<(const NPC &other) const;
+    bool operator>(const NPC &other) const;
+    bool operator<=(const NPC &other) const;
+    bool operator>=(const NPC &other) const;
 
     friend void TakeDamage(NPC* npc, unsigned int damage);
 };

@@ -50,18 +50,9 @@ void NPC::Recalculate()
     armor += (1 + lvl * 0.1);
 }
 
-bool NPC::isEqual(const NPC& other) const
-{
-    return name   == other.name
-        && damage == other.damage
-        && health == other.health
-        && lvl    == other.lvl
-        && armor  == other.armor;
-}
-
 bool NPC::operator==(const NPC& other) const
 {
-    return isEqual(other);
+    return this->lvl == other.lvl;
 }
 
 bool NPC::operator!=(const NPC& other) const
@@ -76,7 +67,7 @@ bool NPC::operator<(const NPC& other) const
 
 bool NPC::operator>(const NPC& other) const
 {
-    return this->damage < other.damage;
+    return other < *this;
 }
 
 bool NPC::operator<=(const NPC& other) const
