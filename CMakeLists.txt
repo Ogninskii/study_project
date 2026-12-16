@@ -34,18 +34,30 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(imgui-sfml)
 
+# === ИСХОДНИКИ В ПОДПАПКАХ ===
 add_executable(study
-    main.cpp
-    NPC.cpp
-    Evil.cpp
-    Paladin.cpp
-    Player.cpp
-    Warrior.cpp
-    Wizard.cpp
-    CharacterFactory.cpp 
-    GameEvents.cpp
-    GameLog.cpp
-    GameStatistics.cpp
+    src/main.cpp
+
+    src/core/NPC.cpp
+    src/core/Evil.cpp
+    src/core/CharacterFactory.cpp
+
+    src/characters/Warrior.cpp
+    src/characters/Wizard.cpp
+    src/characters/Paladin.cpp
+    src/characters/Player.cpp
+
+    src/events/GameEvents.cpp
+    src/events/GameLog.cpp
+    src/events/GameStatistics.cpp
+)
+# === INCLUDE-ДИРЕКТОРИИ ===
+# Чтобы #include "NPC.h" находил файл в src/core, "Warrior.h" — в src/characters и т.д.
+target_include_directories(study PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/characters
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/events
 )
 
 target_compile_features(study PRIVATE cxx_std_17)
