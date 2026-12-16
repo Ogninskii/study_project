@@ -9,7 +9,7 @@ public:
     Paladin();
 
     void Create() override;
-    void GetInfo();
+    void GetInfo() override;
 
     ~Paladin() override;
 };

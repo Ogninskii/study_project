@@ -56,24 +56,13 @@ void Warrior::GetWeapon()
     weapons.push_back({ "Секира",       30, WeaponQuality::Rare });
 
     cout << "\n" << name << " получил набор оружия:\n";
-    for (const auto& w : weapons)
-        cout << "  " << w.name << " (урон " << w.damage << ")\n";
+    PrintWeapons();
 
     SortWeapons();
 
+    cout << "\nПосле сортировки:\n";
+    PrintWeapons();
 };
-
-void Warrior::Recalculate()
-{
-    damage += (1 + lvl * strength * 0.1);
-    health += (1 + lvl * strength * 0.1);
-    armor += (1 + lvl * strength * 0.1);
-}
-
-Warrior::~Warrior()
-{
-    cout << name << " Пал смертью храбрых\n";
-}
 
 void Warrior::SortWeapons()
 {
@@ -85,4 +74,26 @@ void Warrior::SortWeapons()
     //3.одинаковое оружие
     //auto result = std::find(weapions.begin(), weapons.end(), newWeapon);
     
+}
+
+void Warrior::PrintWeapons() const
+{
+    for (const auto& w : weapons)
+    {
+        cout << "  " << w.name
+             << " | урон: " << w.damage
+             << " | качество: " << static_cast<int>(w.quality) << '\n';
+    }
+}
+
+void Warrior::Recalculate()
+{
+    damage += (1 + lvl * strength * 0.1);
+    health += (1 + lvl * strength * 0.1);
+    armor += (1 + lvl * strength * 0.1);
+}
+
+Warrior::~Warrior()
+{
+    cout << name << " Пал смертью храбрых\n";
 }

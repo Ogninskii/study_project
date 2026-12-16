@@ -22,5 +22,6 @@ public:
     void GetInfo() override;
     void GetWeapon();
     void Recalculate();
+    void PrintWeapons() const;
     void SortWeapons();
 };

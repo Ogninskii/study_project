@@ -1,4 +1,5 @@
 #include "NPC.h"
+#include "GameEvents.h"
 #include <iostream>
 
 using namespace std;
@@ -23,6 +24,11 @@ void NPC::SetHealth(unsigned int health)
     this->health = health;
 }
 
+void NPC::SetEvents(GameEvents &events)
+{
+    this->events = &events;
+}
+
 void NPC::GetInfo()
 {
     cout << "имя: " << name << '\n';
@@ -36,11 +42,15 @@ void NPC::Create()
 {
 }
 
+// Интерфейс - программный контракт определящий операции, доступные другим компонентам программы
 void NPC::LvlUp()
 {
-    cout << name << " получил новый уровень\n";
+    cout << name << " повысил уровень персонажа\n";
     lvl++;
     Recalculate();
+
+    if (events != nullptr)
+        events->NotifyLvlUp(name, lvl);
 }
 
 void NPC::Recalculate()

@@ -5,9 +5,11 @@
 #include "Weapon.h"
 #include "GameState.h"
 #include "CharacterFactory.h"
+#include "GameEvents.h"
+#include "GameLog.h"
+#include "GameStatistics.h"
 
 #include <iostream>
-
 #include <windows.h>
 
 #include <SFML/Graphics.hpp>
@@ -42,6 +44,14 @@ int main()
 
     Player player;
     GameState currentState = GameState::MainMenu;
+
+    GameLog Log;
+    GameEvents events;
+    GameStatistics stats;
+
+    events.Subscribe(Log);
+    events.Subscribe(stats);
+    
    
     int selectedClass = 0;
     const char* classes[] = { "Warrior","Wizard", "Paladin" };
@@ -120,10 +130,14 @@ int main()
             ImGui::Combo("Class", &selectedClass, classes, 3);
             if (ImGui::Button("Create"))
             {
-                auto newHero = CreateCharacter(classValue[selectedClass]);
+                auto newHero = ::CreateCharacter(classValue[selectedClass]);
                 if (newHero)
                 {
                     player.Create(std::move(newHero));
+
+                    if (player.HasCharacter())
+                        player.GetCurrentCharacter()->SetEvents(events);
+
                     currentState = GameState::MainMenu;
                 }
             }
@@ -155,6 +169,19 @@ int main()
             if (player.HasCharacter())
             {
                 NPC* ch = player.GetCurrentCharacter();
+                ImGui::Text("Name: %s", ch->GetName().c_str());
+                ImGui::Text("Level: %d", static_cast<int>(ch->GetLvl()));
+                ImGui::Text("Health: %u", ch->GetHealth());
+                ImGui::Text("Damage: %u", ch->GetDamage());
+                ImGui::Separator();
+
+                if (ImGui::Button("Level Up"))
+                    ch->LvlUp();
+
+                if (ImGui::Button("Show Statistics"))
+                    stats.Show();
+
+                if (ImGui::Button("Print Info to Console"))
                 ch->GetInfo();   // ← выводит в cout, не в окно ImGui
             }
             else

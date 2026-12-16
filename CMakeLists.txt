@@ -43,6 +43,9 @@ add_executable(study
     Warrior.cpp
     Wizard.cpp
     CharacterFactory.cpp 
+    GameEvents.cpp
+    GameLog.cpp
+    GameStatistics.cpp
 )
 
 target_compile_features(study PRIVATE cxx_std_17)
