@@ -31,7 +31,6 @@ public:
     void LvlUp();
     void Recalculate();
 
-    //Сравнение персонажей (по образцу Weapon) 
 
     bool operator==(const NPC &other) const;
     bool operator!=(const NPC &other) const;

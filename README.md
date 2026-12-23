@@ -10,12 +10,6 @@ cmake -B build -S . -G "MinGW Makefiles"   # настроить проект з�
 cmake --build build                         # собрать
 
 
-//Быстрая пересборка
-cmake --build build        
-
-//Сборка
-cmake -B build
-
-//Запуск GUI
-.\build
-.\study.exe
+// Запуск после правки
+cmake --build build
+.\build\study.exe

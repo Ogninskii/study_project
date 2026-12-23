@@ -39,10 +39,10 @@ add_executable(study
     src/main.cpp
 
     src/core/NPC.cpp
-    src/core/Evil.cpp
     src/core/CharacterFactory.cpp
 
     src/characters/Warrior.cpp
+    src/characters/Evil.cpp
     src/characters/Wizard.cpp
     src/characters/Paladin.cpp
     src/characters/Player.cpp

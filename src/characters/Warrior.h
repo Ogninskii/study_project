@@ -18,10 +18,11 @@ public:
     Warrior(std::string name, unsigned int lvl);
     ~Warrior() override;
 
-    void Create() override;
+    void Create() override; 
     void GetInfo() override;
     void GetWeapon();
     void Recalculate();
+    void AddStarterWeapons();
     void PrintWeapons() const;
     void SortWeapons();
 };

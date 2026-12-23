@@ -26,22 +26,6 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    Weapon axe, sword;
-    axe.damage = 25;
-    sword.damage = 25;
-    axe.quality = WeaponQuality::Common; sword.quality = WeaponQuality::Common;
-    axe.name = "Топор"; sword.name = "Меч";
-    if (axe != sword)
-        cout << "Разное оружие" << endl;
-    else 
-        cout << "Оружие одинаковое" << endl;
-
-    if(axe <= sword)
-        cout << "меч лучше топора" << endl;
-    else
-        cout << "топор лучше меча" << endl;
-
-
     Player player;
     GameState currentState = GameState::MainMenu;
 

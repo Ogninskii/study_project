@@ -30,6 +30,7 @@ void Warrior::Create()
     cin >> name;
 
     GetWeapon();
+    AddStarterWeapons();
 }
 
 void Warrior::GetInfo()
@@ -47,22 +48,25 @@ void Warrior::GetWeapon()
 
     cout << name << " взял в руки оружие: " << weapons[0].name << '\n';
     cout << "добавка к урону = " << weapons[0].damage << '\n';
+};
 
-    //ДЗ - добавить хаотично 5 разных видов оружия, потом отсортировать
+ //ДЗ - добавить хаотично 5 разных видов оружия, потом отсортировать
+ void Warrior::AddStarterWeapons()
+{
+    weapons.clear();
+
+    weapons.push_back({ "Кулаки",       1,  WeaponQuality::Common });
     weapons.push_back({ "Кинжал",       5,  WeaponQuality::Uncommon });
     weapons.push_back({ "Топор",        12, WeaponQuality::Rare });
     weapons.push_back({ "Меч",          18, WeaponQuality::Epic });
     weapons.push_back({ "Клинок тьмы",  25, WeaponQuality::Legendary });
-    weapons.push_back({ "Секира",       30, WeaponQuality::Rare });
 
-    cout << "\n" << name << " получил набор оружия:\n";
-    PrintWeapons();
+    cout << name << " получил набор оружия:\n";
+    for (const auto& w : weapons)
+        cout << "  " << w.name << " (урон " << w.damage << ")\n";
 
     SortWeapons();
-
-    cout << "\nПосле сортировки:\n";
-    PrintWeapons();
-};
+}
 
 void Warrior::SortWeapons()
 {
